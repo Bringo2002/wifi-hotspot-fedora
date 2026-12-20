@@ -1,0 +1,12 @@
+interface=ap0
+driver=nl80211
+ssid=MyHotspot
+hw_mode=g
+# Must match the channel of the Wi-Fi network the laptop is connected to
+channel=9
+ieee80211n=1
+wpa=2
+wpa_key_mgmt=WPA-PSK
+rsn_pairwise=CCMP
+# CHANGE: 8-63 characters
+wpa_passphrase=CHANGE_ME_PASSWORD

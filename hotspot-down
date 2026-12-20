@@ -1,0 +1,9 @@
+#!/bin/bash
+# Tear down the hotspot started by hotspot-up.
+WIF=wlp0s20f3   # CHANGE: must match hotspot-up
+kill $(cat /run/hostapd-ap0.pid) 2>/dev/null
+kill $(cat /run/dnsmasq-ap0.pid) 2>/dev/null
+iw dev ap0 del 2>/dev/null
+firewall-cmd --direct --remove-rule ipv4 filter FORWARD 0 -i ap0 -o $WIF -j ACCEPT 2>/dev/null
+firewall-cmd --direct --remove-rule ipv4 filter FORWARD 0 -i $WIF -o ap0 -m state --state RELATED,ESTABLISHED -j ACCEPT 2>/dev/null
+exit 0

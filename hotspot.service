@@ -1,0 +1,12 @@
+[Unit]
+Description=Wi-Fi hotspot on ap0
+After=NetworkManager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/bin/hotspot-up
+ExecStop=/usr/local/bin/hotspot-down
+
+[Install]
+WantedBy=multi-user.target
